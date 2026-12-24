@@ -369,3 +369,20 @@ dialog.inspect{margin:auto auto 12px;max-height:52dvh}
  #brain .titlebox #stats{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:calc(100cqw - 125px)}
  #brain.artwork .titlebox #stats{max-width:calc(100cqw - 103px)}
 }
+
+/* Keep all workspace destinations together on laptop displays. */
+#sidenav{scrollbar-width:thin;scrollbar-color:#fff3 transparent}
+#sidenav .navline{height:clamp(30px,calc(6vh - 14px),43px)}
+#sidenav .sectiontitle{margin-top:clamp(10px,calc(4vh - 19px),23px);margin-bottom:4px}
+#workspace [data-act^="view:"] svg{color:var(--accent);opacity:1}
+#workspace [data-act="view:Core"]{--accent:#e1b7ff}
+#workspace [data-act="view:Flow"]{--accent:#ffbe98}
+#workspace [data-act="view:Pulse"]{--accent:#94f1d4}
+#workspace [data-act="view:Atlas"]{--accent:#a2dbff}
+#workspace .active svg{filter:drop-shadow(0 0 5px var(--accent,#ffffff50))}
+@media(max-height:850px){
+ #sidenav .navline{height:31px}
+ #sidenav .sectiontitle{margin-top:10px}
+ .brand{min-height:58px}
+ .profile{margin-top:4px;padding-block:10px}
+}

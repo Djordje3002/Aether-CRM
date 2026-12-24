@@ -48,7 +48,9 @@ function focusSection(i){
 const snav=(name,label,act,extra='')=>'<button class="navline" data-act="'+act+'">'+(paths[name]?icon(name):name)+label+extra+'</button>';
 const section=(name,act)=>'<div class="sectiontitle">'+name+(act?'<button data-act="'+act+'" aria-label="Browse '+name+'">'+icon('Plus',16)+'</button>':'')+'</div>';
 const sectionBtn=i=>snav('<span style="color:'+groups[i].color+'">'+icon('FolderClosed')+'</span>',groups[i].name,'node:'+i);
-$('#sidenav').innerHTML=section('Workspace')+nav.map(([s,n,a])=>snav(s,n,a,a==='inbox'?'<span class="badge">8</span>':'')).join('')+section('Agent chats','agents')+agents.slice(0,4).map((a,i)=>snav(agentsHTML(a,i,true),a[0],'agent:'+i)).join('')+section('Favorites','favorites')+[0,4,5].map(sectionBtn).join('');
+const visualModes=modes.filter(([key])=>Object.hasOwn(visuals,key));
+const workspace=[nav[0],...visualModes.map(([key,symbol,label])=>[symbol,label,'view:'+key]),...nav.slice(1)];
+$('#sidenav').innerHTML=section('Workspace')+'<nav aria-label="Workspace" id="workspace">'+workspace.map(([s,n,a])=>snav(s,n,a,a==='inbox'?'<span class="badge">8</span>':'')).join('')+'</nav>'+section('Agent chats','agents')+agents.slice(0,4).map((a,i)=>snav(agentsHTML(a,i,true),a[0],'agent:'+i)).join('')+section('Favorites','favorites')+[0,4,5].map(sectionBtn).join('');
 const agentItem=(a,i,card)=>'<button data-act="agent:'+i+'" style="--n:'+i+';--c:'+a[2]+'" class="'+(card?'card':'agentline')+'">'+agentsHTML(a,i)+'<span class="info"><strong>'+a[0]+'</strong><small>'+a[1]+'</small></span>'+(i<4?signal(i):icon('Pause',16))+'</button>';
 teamView(team);cameraUI()
 const app=$('#app'),dialog=$('#dialog'),popup=$('#popup'),other=$('#other'),space=$('#space');
@@ -95,7 +97,12 @@ function render(){
    $('.titlebox').animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
  }
  pauseButton();
- $$('.navline').forEach(b=>b.classList.toggle('active',b.dataset.act===page));
+ const workspaceKey=art?'view:'+view:page;
+ $$('#workspace .navline').forEach(b=>{
+  const current=b.dataset.act===workspaceKey;
+  b.classList.toggle('active',current);
+  if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ });
  $('#title').textContent=art?meta.title:nav.find(a=>a[2]===page)[1];
  $('#brain').classList.toggle('flat',flat);$('#brain').classList.toggle('sub',!home);
  $('#views').innerHTML=modes.map(([n,s,label])=>'<button title="'+label+'" aria-label="'+label+'" aria-pressed="'+(n===view)+'" class="'+(n===view?'active':'')+'" data-act="view:'+n+'">'+icon(s,16)+'<span>'+label+'</span></button>').join('');
@@ -168,7 +175,7 @@ function act(action){
  case 'goto':focusSection(i);break;
  case 'view':page='home';view=v;render();break;
  case 'option':studio.select(i);syncOptions();break;
- case 'shuffle':if(!isVisual()){view=modes[1+Math.floor(Math.random()*4)][0];render()}studio.shuffle();syncOptions();break;
+ case 'shuffle':if(!isVisual()){view=visualModes[Math.floor(Math.random()*visualModes.length)][0];render()}studio.shuffle();syncOptions();break;
  case 'pause':if(isVisual())studio.toggle();else scene.toggle();pauseButton();break;
  case 'reset':if(isVisual())studio.reset();else clearSection();break;
  case 'plus':case 'minus':case 'zoom':scene.zoom(k==='plus'?.15:k==='minus'?-.15:0);break;
