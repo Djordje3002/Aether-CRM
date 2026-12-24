@@ -2,7 +2,8 @@
 function makeScene(data,onSelect){
  const canvas=document.querySelector('#map'),ctx=canvas.getContext('2d'),layer=document.querySelector('#labels'),TAU=Math.PI*2;
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n)),mix=(a,b,f)=>a+(b-a)*f;
- let seed=176;
+ let seed=176,panning=false,ordered=false,order=0,baseAngle=.4;
+ const dial=document.querySelector('#tilt'),degrees=document.querySelector('#slope output');
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
  let w=0,h=0,r=0,dpr=1,time=0,last=0,yaw=0,goal=0,pitch=0,tilt=0,zoom=1,target=1,panX=0,panY=0,toX=0,toY=0,drift=0,hover=-1,focus=-1,active=true,visible=true,age=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +39,9 @@ function makeScene(data,onSelect){
    const t=(j+.5)/count,radius=(.07+Math.pow(t,.79))*(scatter?1.32:1);
    const a=(j%5)*TAU/5+radius*5.8+rand()*(scatter?TAU:.87)+i;
    const depth=(rand()-.5)*(.11+(.95-radius)**2*.47)*(scatter?2.2:1);
-   return {x:Math.cos(a)*radius,z:Math.sin(a)*radius,y:depth+.115*Math.sin(a*2+radius*3)*radius,phase:rand()*TAU,size:rand()**4*1.45+.62,light:rand()};
+   const ring=Math.floor(Math.sqrt(j/Math.PI)),first=Math.ceil(Math.PI*ring**2),last=Math.ceil(Math.PI*(ring+1)**2);
+   const ph=(j-first)*TAU/(last-first),dist=1.15*Math.sqrt(first/count);
+   return {rx:Math.cos(ph)*dist,rz:Math.sin(ph)*dist,rh:Math.max(0,.5-dist*.44)**2*1.3,x:Math.cos(a)*radius,z:Math.sin(a)*radius,y:depth+.115*Math.sin(a*2+radius*3)*radius,phase:rand()*TAU,size:rand()**4*1.45+.62,light:rand()};
   });
   return {...d,points,sp:sprite(d.color),star:sprite(d.color,true),angle:Math.atan2(d.z,d.x),radius:Math.hypot(d.z,d.x),power:1};
  });
@@ -113,18 +116,19 @@ function makeScene(data,onSelect){
   glow(c.sp,p.x,p.y,sz0*.76,sz0*(.26+Math.abs(flat)*.37),.63*power);
   let dx=0,dz=0,dy=0;
   for(let j=0;j<c.points.length;j++){
-   const pt=c.points[j];dx=pt.x*ca-pt.z*sa;dz=pt.z*ca+pt.x*sa;
-   dy=dz*flat-pt.y*sz+.056*Math.sin(pt.x*5+time*1.6+i);
+   const pt=c.points[j];const u=mix(pt.x,pt.rx,order),v=mix(pt.z,pt.rz,order);
+   dx=u*ca-v*sa;dz=v*ca+u*sa;
+   dy=dz*flat-mix(pt.y,pt.rh,order)*sz+.056*Math.sin(u*5+time*1.6+i)*(1-order*.64);
    const x=p.x+sz0*dx,y=p.y+sz0*dy;
-   const t=.68+.32*Math.sin(pt.phase+time*2.2),s=pt.size*p.k*clamp(radius/475,.7,1.7);
-   if(j%38===0)glow(c.star,x,y,s*6,s*6,t*power);
-   ctx.fillStyle=pt.light>.46?'#ffefdb':c.color;ctx.globalAlpha=t*power;
+   const t=.68+.32*Math.sin(pt.phase+time*2.2),s=mix(pt.size,1.36,order)*p.k*clamp(radius/475,.7,1.7);
+   if(j%38===0&&order<.55)glow(c.star,x,y,s*6,s*6,t*power);
+   ctx.fillStyle=pt.light>.46?'#ffefdb':c.color;ctx.globalAlpha=mix(t,.94,order)*power;
    ctx.fillRect(x,y,s,s);
   }
   glow(c.star,p.x,p.y,24*p.k,24*p.k,power);
  }
  function drawLabels(){
-  const placed=[],mobile=w<650,margin=mobile?7:14,top=mobile?68:78,bottom=h-(mobile?63:77);
+  const placed=[],mobile=w<650,margin=mobile?7:14,top=w<711?120:78,bottom=h-(w<571?110:77);
   labels.forEach((l,i)=>{
    const {p,color}=clouds[i],el=l.el,bw=l.width,bh=l.height;
    let show=enabled[i]&&p.x>-5&&p.x<w+5&&p.y>top-22&&p.y<bottom+26&&(!mobile||i<7||zoom>1.2||focus===i);
@@ -160,7 +164,8 @@ function makeScene(data,onSelect){
   let dt=clamp((now-last)*.001,0,.045);last=now;
   age+=dt;
   if(motion)time+=dt;
-  if(!pointers.size&&focus<0&&hover<0){
+  order=mix(order,ordered?1:0,motion?Math.min(1,dt*5):1);
+  if(!pointers.size&&focus<0&&hover<0&&!panning){
    if(auto){goal+=.068*dt;flight+=dt}
    goal+=drift*dt;drift*=Math.exp(-dt*4.1);
   }
@@ -170,12 +175,22 @@ function makeScene(data,onSelect){
   radius=r*zoom*(.54+.46*f);
   let angle=yaw-(1-f)*.43;
   cs=Math.cos(angle);sn=Math.sin(angle);
-  const slope=Math.asin(clamp((h-105)*.365/r,.22,w<650?.99:.75))+pitch+.31*(1-f)+(w>650?.056:0)*Math.sin(flight*.34);
+  baseAngle=Math.asin(clamp((h-105)*.365/r,.22,w<650?.99:.75));
+  const deg=Math.round((baseAngle+tilt)*180/Math.PI);
+  if(degrees.textContent!==deg+'°'){degrees.textContent=deg+'°';dial.value=deg}
+  const slope=baseAngle+pitch+.31*(1-f)+(w>650?.056:0)*Math.sin(flight*.34);
   sy=Math.sin(slope);sz=Math.cos(slope);flat=sy*(w<650?clamp((h-128)*.358/r,1,1.62):1);
   cx=w*.5+panX*w;cy=h*.51-radius*flat*.105+panY*h;
   if(focus>=0){const d=clouds[focus],p=project(d.x,d.z,d.y);toX=clamp((cx-p.x)/w-(w>=650?.12:0),-1.5,1.5);toY=clamp((cy-p.y)/h-(w<650?.17:0),-1.5,1.5)}
   ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
   rings();waveField();
+  if(order>.01){
+   for(let i=-11;i<=11;i++){
+    const u=i/12,v=Math.sqrt(1-u*u);
+    path([project(u,-v),project(u,v)],'#ffe3c9',.68,order*.21);
+    path([project(-v,u),project(v,u)],'#ffe3c9',.68,order*.21)
+   }
+  }
   const pulse=(time*.23)%1;
   path(Array.from({length:144},(_,j)=>circle(j*TAU/144,pulse)),'#ffdfbc',1.5,(1-pulse)*.36,true);
   for(const d of dust){
@@ -210,7 +225,8 @@ function makeScene(data,onSelect){
   pointers.set(e.pointerId,e);
   if(pointers.size===2){const d=pointerDist();if(distance)setZoom(target*d/distance);distance=d}
   else if(pointers.size===1){
-   let dx=(e.x-px)/w*4.3;goal+=dx;tilt=clamp(tilt+(py-e.y)/h*1.75,-.27,.92);drift=clamp(500*dx/Math.max(8,e.timeStamp-stamp),-2,2);
+   if(panning||e.shiftKey){focus=-1;toX=clamp(toX+(e.x-px)/w,-1.2,1.2);toY=clamp(toY+(e.y-py)/h,-1.2,1.2)}
+   else{let dx=(e.x-px)/w*4.3;goal+=dx;tilt=clamp(tilt+(py-e.y)/h*1.75,.105-baseAngle,1.36-baseAngle);drift=clamp(500*dx/Math.max(8,e.timeStamp-stamp),-2,2)}
   }
   px=e.x;py=e.y;stamp=e.timeStamp;
  };
@@ -221,15 +237,17 @@ function makeScene(data,onSelect){
  canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(target*Math.exp(-e.deltaY*.0015))},{passive:false});
  canvas.onkeydown=e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight')goal+=e.key==='ArrowLeft'?-.32:.32;
-  if(['ArrowUp','ArrowDown'].includes(e.key))tilt=clamp(tilt+(e.key==='ArrowUp'?.13:-.13),-.27,.92);
+  if(['ArrowUp','ArrowDown'].includes(e.key))tilt=clamp(tilt+(e.key==='ArrowUp'?.13:-.13),.105-baseAngle,1.36-baseAngle);
   if(e.key==='+'||e.key==='-')setZoom(target+(e.key==='+'?.15:-.15))
  };
  document.addEventListener('visibilitychange',()=>visible=!document.hidden);
  requestAnimationFrame(render);
  return {
+  tilt(deg){tilt=deg*Math.PI/180-baseAngle},
+  camera(name){panning=name==='Pan';if(!panning)ordered=name==='Orbit';if(ordered&&!panning){tilt=.34-baseAngle;setZoom(1.16)}},
   get auto(){return auto},toggle(){auto=!auto;drift=0},zoom(n){setZoom(n?target+n:1)},
   reset(){release();goal=Math.round(yaw/TAU)*TAU;flight=drift=tilt=0;setZoom(1)},
   focus(i){focus=i;drift=0;tilt=0;setZoom(1.79)},release,
-  show(on){active=on;if(on)resize()},filter(mask){enabled=mask},motion(on){motion=on;auto=on}
+  show(on){active=on;if(on){resize();setZoom(target)}},filter(mask){enabled=mask},motion(on){motion=on;auto=on}
  };
 }

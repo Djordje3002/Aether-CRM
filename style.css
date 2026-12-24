@@ -188,3 +188,184 @@ dialog.inspect{margin:auto auto 12px;max-height:52dvh}
 }
 @media(max-width:390px){#filter-label{display:none}.dock .icon{width:26px}.switch button{width:29px}.toolbar,.bottom{left:9px;right:9px}.node small{display:none}.node{gap:4px}}
 @media(max-height:540px){#agents{display:none}.titlebox .opener{display:flex}.expanded .titlebox .opener{display:none}.toolbar{top:11px}.bottom{bottom:9px}.node small{display:none}h1{font-size:19px}#stats{margin:0}}
+
+/* Workspace views */
+#brain{container-type:size;transition:background-color .8s var(--ease)}
+#brain[data-mode=Atlas]{background-color:rgba(6,20,40,.81)}
+#brain[data-mode=Core]{background-color:rgba(21,9,37,.79)}
+#brain[data-mode=Pulse]{background-color:rgba(24,12,30,.76)}
+#brain[data-mode=Flow]{background-color:rgba(15,17,31,.79)}
+#teamTabs,.tree,.skillCard>span,#options,#sections,#slope{display:flex;align-items:center}
+#teamTabs{gap:2px;margin-left:9px;padding:2px;border-radius:10px;background:#170e171f}
+#teamTabs button{padding:5px 11px;color:var(--mute);font-size:13px}
+#teamTabs .active,#options .active{background:#fff2dc25;box-shadow:inset 0 0 0 1px #fff2;color:white}
+#teamTabs button,.switch button,#options button{transition:background .3s,box-shadow .35s,color .3s}
+.switch button.active{color:#fff6e6;background:linear-gradient(120deg,#ffefdc36,#fff2)}
+.switch button.active svg{filter:drop-shadow(0 0 5px #fff9)}
+#cards[data-layout="Org Chart"]{display:block;overflow-x:auto}
+.tree{justify-content:center;gap:10px;width:100%;min-width:565px;padding:0 3%;height:clamp(76px,9.5vh,108px);animation:arrive .5s var(--ease)}
+.tree>svg{height:65%;min-width:32px;flex:1;stroke:#fff7;fill:none;stroke-width:1.3;stroke-dasharray:4 3;animation:relay 3s linear infinite}
+@keyframes relay{to{stroke-dashoffset:-56}}
+.treeAgents,.treeGroups{display:grid;gap:6px 12px;height:100%;align-items:stretch}
+.treeGroups{color:#ffecdc;align-items:center;font-size:13px}
+.treeAgents{grid-template-columns:1fr 1fr;flex:4}
+.tree button{background:#1d152056;border:1px solid #fff2;padding:0 12px;justify-content:start;font-size:13px}
+.tree .teamLead{height:44px}.tree .avatar{width:26px;height:26px}
+.tree button:hover{background:#fff2}
+.tree .orb{--size:18px}
+.skillCard{flex-direction:column;justify-content:center;align-items:stretch;gap:10px}
+.skillCard>span:first-child{justify-content:space-between;font-weight:550}
+.skillCard small{color:var(--c);font-size:13px}
+.skillbar{height:13px;gap:3px}
+.skillbar b{flex:1;background:var(--c);box-shadow:0 0 6px color-mix(in srgb,var(--c) 28%,transparent);border-radius:1px;height:100%;transform-origin:bottom;animation:grow .6s var(--ease) var(--delay) backwards}
+@keyframes grow{from{transform:scaleY(0)}}
+#views{position:absolute;left:50%;transform:translateX(-50%);top:0;white-space:nowrap;background:#1a141c8c}
+#views button{padding:0 10px}
+#views button:last-child span{display:none}
+#sections{padding:4px;gap:2px;font-size:13px;position:absolute;left:50%;transform:translateX(-50%);background:#140e18ae}
+#sections button{height:31px;padding:0 7px}
+#sections button svg{width:15px}
+#sector{min-width:72px}
+#slope{gap:6px;padding:0 8px 0 4px;font-size:12px;font-variant-numeric:tabular-nums}
+#slope input{cursor:pointer;accent-color:#ffd5ab;width:68px;margin:0;height:4px}
+#slope output{width:25px;text-align:right}
+.hint{display:none}
+#brain.flat .bottom,#brain.artwork #camera,#brain.artwork #sections,#brain.artwork .dock>:nth-child(n+3),#brain.sub #views{display:none}
+#brain.flat #other{bottom:16px}
+#brain.artwork .bottom{justify-content:flex-end;gap:9px}
+#options button{font-size:13px;min-height:31px;white-space:nowrap;padding:0 13px;color:var(--mute)}
+#visual,#art,#marks{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#art{touch-action:none;cursor:grab}
+#art:active{cursor:grabbing}
+[data-mode=Pulse] #art{cursor:crosshair}
+[data-mode=Flow] #art{cursor:auto}
+#marks{pointer-events:none}
+.marker{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;padding:7px 10px;gap:8px;font-weight:520;line-height:1.3;font-size:13px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 14px #06061755;border:1px solid #fff3;background:linear-gradient(135deg,#423c529e,#171526af),#181523ae;pointer-events:auto;transition:opacity .25s,background .3s,box-shadow .3s;animation:appear .45s ease-out backwards}
+@keyframes appear{from{opacity:0}}
+.marker:hover,.marker.hot{background:#332a44;border-color:var(--tone);box-shadow:0 0 20px color-mix(in srgb,var(--tone) 19%,transparent)}
+.marker b,.miniRows b{flex:none;display:block;width:7px;height:7px;border-radius:50%;background:var(--tone);box-shadow:0 0 9px var(--tone)}
+.marker.off{pointer-events:none;opacity:0;visibility:hidden}
+.source,.sink{width:135px;display:grid;grid-template-columns:9px 1fr;gap:1px 7px;text-align:left;padding:7px 10px}
+.marker small{grid-column:2;font-size:12px;font-variant-numeric:tabular-nums}
+.source b,.sink b{grid-row:1 / span 2}
+.sink{width:127px}
+.tracker{font-variant-numeric:tabular-nums;background:#fff2de;color:#382430;pointer-events:none}
+#readout{position:absolute;top:50%;left:5%;transform:translateY(-50%);width:clamp(170px,19%,248px);pointer-events:none}
+#readout>strong{display:block;font-size:clamp(34px,4.6cqw,74px);font-weight:505;line-height:1.2;letter-spacing:-.065em;margin:5px 0}
+#readout>small{font-size:14px}
+.eyebrow{font-size:13px;font-weight:490;color:#f0e5edca;letter-spacing:.02em}
+.miniRows{margin-top:24px;pointer-events:auto}
+.miniRows button{display:flex;width:100%;font-size:13px;gap:10px;padding:11px 0;justify-content:start;border-top:1px solid #fff2;border-radius:0}
+.miniRows small{margin-left:auto;font-variant-numeric:tabular-nums}
+[data-mode=Pulse] #readout{top:16%;transform:none;left:3.5%;width:auto}
+[data-mode=Pulse] #readout>strong{font-size:clamp(29px,3.5cqw,56px)}
+[data-mode=Pulse] #readout>small{font-size:13px}
+[data-mode=Flow] #readout{display:none}
+#brain.artwork .tools button:first-child{border-color:#ffe6c854}
+@media(max-height:795px){.tree{height:69px}}
+@media(max-width:680px){
+ #teamTabs{margin-left:auto}#teamTabs button{padding:5px 7px;font-size:12px}
+ #agents .status{display:none}.row .all{font-size:12px;padding:4px;margin-left:1px}
+ .tree{height:65px}
+}
+@media(max-width:455px){
+ .row h2{display:none}.row .all{margin-left:auto}.row #teamTabs{margin:0 auto}.row .all svg{display:none}
+}
+@container(max-width:1130px){
+ #views button{font-size:12px;padding:0 8px;gap:5px}
+ .tools [data-act=shuffle] span{display:none}
+ .tools [data-act=shuffle]{padding:0;width:35px}
+ #slope input{width:52px}
+}
+@container(max-width:965px){
+ #views button svg{display:none}
+ #views button:last-child svg{display:block}
+ #views button{padding:0 9px}
+ .tools [data-act=filter] span{display:none}
+ .tools [data-act=filter]{padding:0;width:35px}
+ .miniRows{margin-top:14px}
+ .miniRows button{padding:8px 0}
+ #readout{left:3%;width:152px}
+}
+@container(max-width:865px){
+ #views{left:auto;right:0;transform:none}
+ .tools{position:absolute;top:48px;right:0;gap:5px}
+ .tools button{background:#1b141a99}
+ #slope{display:none}
+ #camera button span{display:none}
+ #camera button{width:31px;padding:0}
+ #readout{left:3%;width:149px}
+}
+@container(max-width:710px){
+ #views{position:absolute;left:0;right:0;top:56px;display:flex;justify-content:space-evenly;max-width:none}
+ #views button span{display:block}
+ #views button{flex:1;padding:0 5px;height:28px;font-size:12px}
+ #views button:last-child span{display:none}
+ .tools{top:0;position:relative}
+ #brain.flat #other{top:119px}
+ #stats{font-size:12px}
+ .miniRows{display:none}
+ #readout{top:117px;left:5%;transform:none;width:90%;display:flex;align-items:baseline;gap:9px}
+ #readout>small{font-size:12px}
+ #readout>strong{font-size:23px}
+ [data-mode=Pulse] #readout{top:115px;display:block}
+ [data-mode=Pulse] #readout>strong{font-size:25px}
+ #readout .eyebrow{display:none}
+ #brain.artwork .bottom{justify-content:space-between}
+ #options button{padding:0 10px}
+ .source,.sink{width:88px;font-size:12px;gap:2px;display:flex;flex-direction:column;align-items:start;padding:5px 6px;border-left:2px solid var(--tone)}
+ .source b,.sink b{display:none}
+ .sink{width:78px}
+ .marker{font-size:12px}
+ #camera button{width:29px}
+}
+@container(max-width:570px){
+ #brain:not(.artwork) .bottom{display:grid;grid-template-columns:auto auto;row-gap:7px}
+ #sections{position:static;transform:none;grid-row:1;grid-column:1/-1;justify-self:center}
+ #camera{justify-self:start}.dock{justify-self:end}
+ #camera button{width:30px}
+ #views button{padding:0 4px}
+ #views button:last-child{max-width:30px}
+ #brain .tools button{height:30px;width:30px}
+ #brain .toolbar{gap:3px}
+}
+@container(max-width:360px){
+ #views button{padding:0 3px;letter-spacing:-.05em}
+ #brain .tools{gap:3px}
+ #brain .tools button{width:27px}
+ #brain .titlebox h1{font-size:19px}
+ #stats{font-size:11px}
+ #options button{padding:0 7px}
+}
+@media(max-height:540px){
+ #views button{height:25px}
+ #brain .miniRows,#brain #readout .eyebrow{display:none}
+ #brain #readout{top:95px}
+ #brain #readout>strong{font-size:24px}
+ #brain #sections{display:none}
+}
+@container (height < 565px){
+ .source,.sink{padding:4px 8px;line-height:1.12}
+ .marker.source,.marker.sink{font-size:12px}
+}
+@container (height < 495px){
+ .marker.source small,.marker.sink small{display:none}
+}
+@container (height < 407px){
+ .source,.sink{padding:2px 5px}
+ #brain #readout{top:90px}
+ .miniRows{display:none}
+}
+#brain .marker.hot{z-index:1}
+#brain #views button svg{flex-shrink:0}
+@container(max-width:710px){
+ #brain #views button{padding-inline:3px}
+ #brain #views button:last-child svg{display:block}
+}
+@container(max-width:450px){
+ .miniRows{display:none}
+ #views button:last-child{max-width:20px}
+ #brain .titlebox{max-width:calc(100% - 97px)}
+ #brain .titlebox #stats{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:calc(100cqw - 125px)}
+ #brain.artwork .titlebox #stats{max-width:calc(100cqw - 103px)}
+}

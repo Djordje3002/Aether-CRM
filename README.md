@@ -8,10 +8,25 @@ Aether is an interactive CRM design study. Its **Company Brain** places contacts
 
 This is a front-end prototype. All records, messages, and agent activity are simulated. Nothing is sent to a customer, and refreshing the page resets the workspace.
 
+## Visual workspace
+
+Open any view directly. Use **Shuffle** to change the colors and preset of a visualization.
+
+| View | What to try |
+| --- | --- |
+| [Memory](https://djordje3002.github.io/Aether-CRM/) | Switch between the original overview, ordered particle orbits, and pan mode. Use Sections to fly between groups. |
+| [Orbs](https://djordje3002.github.io/Aether-CRM/#orbs) | Drag the agent sculpture, then tap it to morph between Halo, Knot, and Bloom. |
+| [Relay](https://djordje3002.github.io/Aether-CRM/#relay) | Trace eight accounts through the sales stages. Choose Open or Won to isolate a set of deals. |
+| [Studio](https://djordje3002.github.io/Aether-CRM/#studio) | Scrub the revenue waves and compare the seven-day, thirty-day, and annual series. |
+| [Atlas](https://djordje3002.github.io/Aether-CRM/#atlas) | Spin the globe and select a city to inspect its account. The coastlines and routes are illustrative. |
+| [Board](https://djordje3002.github.io/Aether-CRM/#board) and [List](https://djordje3002.github.io/Aether-CRM/#list) | Browse the workspace without the spatial animation. |
+
+The upper tabs switch between agent activity, skill scores, and an interactive org chart. Each agent opens a short sample briefing. The settings panel controls the background and ambient animation.
+
 ## A quick tour
 
 1. Drag the map to change the camera angle. Zoom in and select **Sales Pipeline** to inspect the group.
-2. Follow a connection to **Contacts**, then close the panel and switch from **Orbit** to **List** or **Board** to browse the same groups.
+2. Follow a connection to **Contacts**, then close the panel and switch from **Memory** to **List** or **Board** to browse the same groups.
 3. Open **Pipeline** in the sidebar. Select a deal to see the account, deal value, and latest message.
 4. Select **Sales Scout** for a sample agent update. Open **Settings** to adjust the glass opacity, background brightness, or motion.
 
@@ -53,6 +68,7 @@ If you use the optional local server above, visit [localhost:8080](http://localh
 | [index.html](index.html) | Dashboard structure, navigation, and accessible controls |
 | [style.css](style.css) | Glass panels, agent orbs, typography, and responsive layout |
 | [scene.js](scene.js) | Particle renderer, camera movement, gestures, and label placement |
+| [visuals.js](visuals.js) | Shared animation controller, globe projection, revenue waves, deal streams, and particle morphs |
 | [app.js](app.js) | Sample records, search, filters, agent updates, and view switching |
 | [icons.js](icons.js) | Local SVG icon paths |
 | [arcadia.jpg](arcadia.jpg) | Original AI-generated landscape used as the wallpaper |

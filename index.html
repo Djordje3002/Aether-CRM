@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#221b20">
 <meta name="description" content="Explore your team’s contacts, projects and agent activity in a spatial company workspace.">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="wall"></div>
@@ -27,13 +27,13 @@
 </aside>
 <main>
 <section class="glass" id="agents">
-<header class="row"><button class="icon opener" data-act="nav" aria-label="Open navigation"><i data-i="PanelLeft"></i></button><i data-i="Layers"></i><h2>Agents</h2><span class="status"><b></b>4 running</span><button class="end all" data-act="agents">View all <i data-i="ChevronRight"></i></button></header>
+<header class="row"><button class="icon opener" data-act="nav" aria-label="Open navigation"><i data-i="PanelLeft"></i></button><i data-i="Layers"></i><h2>Agents</h2><div id="teamTabs"></div><span class="status"><b></b>4 running</span><button class="end all" data-act="agents">View all <i data-i="ChevronRight"></i></button></header>
 <div id="cards"></div>
 </section>
 <section class="glass" id="brain">
 <div class="toolbar">
 <div class="titlebox"><button class="icon opener" data-act="nav" aria-label="Open navigation"><i data-i="PanelLeft"></i></button><div><h1 id="title">Company Brain</h1><div id="stats"></div></div></div>
-<div class="tools">
+<nav id="views" class="switch dark" aria-label="Workspace views"></nav><div class="tools"><button class="control" data-act="shuffle" aria-label="Shuffle graphics" title="Shuffle graphics"><i data-i="Sparkles"></i><span>Shuffle</span></button>
 <button class="control" data-act="filter"><i data-i="SlidersHorizontal"></i><span id="filter-label">Filters</span></button>
 <button class="icon control" data-act="expand" aria-label="Expand view"><i data-i="Maximize2"></i></button>
 </div>
@@ -42,14 +42,18 @@
 <canvas id="map" aria-label="Interactive 3D map of company data. Drag to rotate, scroll to zoom, or choose a cluster." tabindex="0"></canvas>
 <div id="labels"></div>
 </div>
+<section id="visual" hidden>
+<canvas id="art" tabindex="0" aria-label="Interactive visualization"></canvas>
+<div id="marks"></div><div id="readout"></div>
+</section>
 <div id="other" hidden></div>
 <div class="bottom">
-<div class="switch dark" id="views"></div>
+<div class="switch dark" id="camera"></div><div id="sections" class="dark"><button data-act="step:-1" aria-label="Previous section"><i data-i="ChevronLeft"></i></button><button data-act="sections" id="sector">Sections</button><button data-act="step:1" aria-label="Next section"><i data-i="ChevronRight"></i></button></div>
 <div class="hint"><i data-i="Move3d"></i>Drag to rotate <em>·</em> Scroll to zoom</div>
-<div class="dock dark">
+<div id="options" class="dark" hidden></div><div class="dock dark">
 <button class="icon" data-act="pause" aria-label="Pause rotation"></button>
 <button class="icon" data-act="reset" aria-label="Reset camera"><i data-i="RotateCcw"></i></button>
-<span class="divider"></span>
+<label id="slope"><output>22°</output><input aria-label="Map tilt" id="tilt" type="range" min="6" max="78" value="22"></label><span class="divider"></span>
 <button class="icon" data-act="minus" aria-label="Zoom out"><i data-i="Minus"></i></button><button id="zoom" data-act="zoom">100%</button><button class="icon" data-act="plus" aria-label="Zoom in"><i data-i="Plus"></i></button>
 </div>
 </div>
@@ -60,6 +64,7 @@
 <dialog id="dialog"></dialog>
 <div id="toast" role="status"></div>
 <script src="icons.js"></script>
-<script src="scene.js"></script>
-<script src="app.js"></script>
+<script src="scene.js?v=2"></script>
+<script src="visuals.js"></script>
+<script src="app.js?v=2"></script>
 </body></html>
