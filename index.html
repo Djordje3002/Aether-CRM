@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aether — Company OS</title>
+<meta name="theme-color" content="#221b20">
+<meta name="description" content="Explore your team’s contacts, projects and agent activity in a spatial company workspace.">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wall"></div>
+<div id="app">
+<button id="shade" aria-label="Close navigation"></button>
+<aside class="glass" id="sidebar">
+<header class="brand">
+<svg viewBox="0 0 42 36" width="37" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+<g transform="rotate(-42 21 18)"><ellipse cx="21" cy="12" rx="16" ry="7"/><ellipse cx="21" cy="18" rx="16" ry="7"/><ellipse cx="21" cy="24" rx="16" ry="7"/></g></svg>
+<span>Aether</span><button class="icon end" data-act="nav" aria-label="Toggle sidebar"><i data-i="PanelLeft"></i></button></header>
+<button class="search" data-act="search"><i data-i="Search"></i> Search <kbd>⌘ K</kbd></button>
+<div id="sidenav"></div>
+<footer>
+<button class="navline" data-act="settings"><i data-i="Settings"></i>Settings</button>
+<button class="profile" data-act="profile"><span class="avatar">AK</span><span class="who">Alex K.<small>Personal workspace</small></span><i data-i="ChevronsUpDown"></i></button>
+</footer>
+</aside>
+<main>
+<section class="glass" id="agents">
+<header class="row"><button class="icon opener" data-act="nav" aria-label="Open navigation"><i data-i="PanelLeft"></i></button><i data-i="Layers"></i><h2>Agents</h2><span class="status"><b></b>4 running</span><button class="end all" data-act="agents">View all <i data-i="ChevronRight"></i></button></header>
+<div id="cards"></div>
+</section>
+<section class="glass" id="brain">
+<div class="toolbar">
+<div class="titlebox"><button class="icon opener" data-act="nav" aria-label="Open navigation"><i data-i="PanelLeft"></i></button><div><h1 id="title">Company Brain</h1><div id="stats"></div></div></div>
+<div class="tools">
+<button class="control" data-act="filter"><i data-i="SlidersHorizontal"></i><span id="filter-label">Filters</span></button>
+<button class="icon control" data-act="expand" aria-label="Expand view"><i data-i="Maximize2"></i></button>
+</div>
+</div>
+<div id="space">
+<canvas id="map" aria-label="Interactive 3D map of company data. Drag to rotate, scroll to zoom, or choose a cluster." tabindex="0"></canvas>
+<div id="labels"></div>
+</div>
+<div id="other" hidden></div>
+<div class="bottom">
+<div class="switch dark" id="views"></div>
+<div class="hint"><i data-i="Move3d"></i>Drag to rotate <em>·</em> Scroll to zoom</div>
+<div class="dock dark">
+<button class="icon" data-act="pause" aria-label="Pause rotation"></button>
+<button class="icon" data-act="reset" aria-label="Reset camera"><i data-i="RotateCcw"></i></button>
+<span class="divider"></span>
+<button class="icon" data-act="minus" aria-label="Zoom out"><i data-i="Minus"></i></button><button id="zoom" data-act="zoom">100%</button><button class="icon" data-act="plus" aria-label="Zoom in"><i data-i="Plus"></i></button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div id="popup" hidden></div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body></html>
