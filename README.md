@@ -1,12 +1,16 @@
-# Aether CRM
+# Aether CRM · Visual workspace
 
-[**Explore the live demo**](https://djordje3002.github.io/Aether-CRM/) · [Try the controls](#controls) · [Run locally](#run-locally)
+[**Explore the workspace](https://djordje3002.github.io/Aether-CRM/) · [Deal flow](https://djordje3002.github.io/Aether-CRM/#relay) · [Account globe](https://djordje3002.github.io/Aether-CRM/#atlas) · [Map renderer](#how-the-map-works) · [Run locally](#run-locally)
 
-![Aether CRM — a field of luminous company data clusters on a sunset landscape](preview.jpg)
+Aether turns a CRM into a navigable map of contacts, deals and projects. Follow a connection between groups, then switch to a board or list to inspect the same records. The interface combines a projected particle scene with selectable HTML labels.
 
-Aether is an interactive CRM design study. Its **Company Brain** places contacts, opportunities, projects, and shared knowledge on a rotating map. Each cluster is a collection of records. Light moves along the connections while labels follow the camera.
+[![Company data clusters connected over the Aether workspace](preview.jpg)](https://djordje3002.github.io/Aether-CRM/)
 
-This is a front-end prototype. All records, messages, and agent activity are simulated. Nothing is sent to a customer, and refreshing the page resets the workspace.
+**Try the same task two ways.** On the map, select **Sales Pipeline** and follow its connection to **Contacts**. Open [List](https://djordje3002.github.io/Aether-CRM/#list) and find the same groups by name. The spatial view shows relationships, while the list gives a direct route to a known record.
+
+The canvas draws particles and connections. HTML buttons handle focus and selection as their labels move with the camera. [scene.js](scene.js) checks for overlapping labels, and [visuals.js](visuals.js) drives the other animated views.
+
+This front-end prototype uses simulated records, messages and agent activity. Refreshing resets the workspace. No messages are sent.
 
 ## Visual workspace
 
