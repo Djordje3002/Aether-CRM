@@ -1,12 +1,16 @@
-# Aether CRM · Visual workspace
+<h1 align="center">Aether CRM</h1>
 
-[**Explore the workspace](https://djordje3002.github.io/Aether-CRM/) · [Deal flow](https://djordje3002.github.io/Aether-CRM/#relay) · [Account globe](https://djordje3002.github.io/Aether-CRM/#atlas) · [Map renderer](#how-the-map-works) · [Run locally](#run-locally)
+<p align="center">Explore contacts, deals and projects as a map of connected groups, then open the same records in a list.</p>
 
-Aether turns a CRM into a navigable map of contacts, deals and projects. Follow a connection between groups, then switch to a board or list to inspect the same records. The interface combines a projected particle scene with selectable HTML labels.
+<p align="center"><a href="https://djordje3002.github.io/Aether-CRM/"><strong>Explore the workspace ↗</strong></a> &nbsp; · &nbsp; Canvas · HTML controls · Data visualization</p>
 
 [![Company data clusters connected over the Aether workspace](preview.jpg)](https://djordje3002.github.io/Aether-CRM/)
 
-**Try the same task two ways.** On the map, select **Sales Pipeline** and follow its connection to **Contacts**. Open [List](https://djordje3002.github.io/Aether-CRM/#list) and find the same groups by name. The spatial view shows relationships, while the list gives a direct route to a known record.
+[Deal flow](https://djordje3002.github.io/Aether-CRM/#relay) · [Account globe](https://djordje3002.github.io/Aether-CRM/#atlas) · [Map renderer](#how-the-map-works) · [Run locally](#run-locally)
+
+## Find a contact two ways
+
+Select **Sales Pipeline** on the map and follow its connection to **Contacts**. Open [List](https://djordje3002.github.io/Aether-CRM/#list) and find the same groups by name. The map helps you discover a relationship. The list gets you back to a record you know.
 
 The canvas draws particles and connections. HTML buttons handle focus and selection as their labels move with the camera. [scene.js](scene.js) checks for overlapping labels, and [visuals.js](visuals.js) drives the other animated views.
 
@@ -95,3 +99,5 @@ The root directory is the complete static site. Asset paths are relative so the 
 ## Credits
 
 Designed for [Djordje3002](https://github.com/Djordje3002). Typography uses [Inter](https://rsms.me/inter/), and the interface uses [Lucide](https://lucide.dev/) icons. Their license notices are included in [licenses.txt](licenses.txt).
+
+[Explore the workspace ↗](https://djordje3002.github.io/Aether-CRM/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
